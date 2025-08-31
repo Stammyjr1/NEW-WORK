@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" />
+    <title>My profile</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="#about" class="active">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Nofiu Jibreel Adeyinka</h1>
+      <p>Software Developer | Power Platform Developer</p>
+      <img src="IMG_3831.PNG" alt="Your Image Here" />
+    </header>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        I am a full-stack developer skilled in front-end (HTML, CSS, JavaScript,
+        React, Angular, Vue.js) and back-end (Node.js, Python, Ruby, PHP). I
+        manage databases (MySQL, MongoDB, PostgreSQL) and build solutions with
+        API integration. As a Power Platform Developer, I design apps and
+        dashboards that solve real business problems.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          Frontend: HTML, CSS, JS, React, Angular, Vue
+        </div>
+        <div class="skill-card">Backend: Node.js, Python, Ruby, PHP</div>
+        <div class="skill-card">Databases: MySQL, MongoDB, PostgreSQL</div>
+        <div class="skill-card">API Integration & RESTful Services</div>
+        <div class="skill-card">Power Platform: Power Apps, Power BI</div>
+        <div class="skill-card">UI/UX Best Practices</div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="project-card">
+        <h3>🌦 Farmer Helper App</h3>
+        <p>
+          Mobile app providing farmers with weather updates, crop price
+          tracking, and record-keeping tools.
+        </p>
+        <a href="#">View Project</a>
+      </div>
+      <div class="project-card">
+        <h3>🛒 E-Commerce Website</h3>
+        <p>
+          Full-stack online store with React, Node.js, and MongoDB. Features
+          secure authentication and payments.
+        </p>
+        <a href="#">View Project</a>
+      </div>
+      <div class="project-card">
+        <h3>📊 Business Dashboard</h3>
+        <p>
+          Interactive Power BI & Power Apps dashboard for tracking KPIs,
+          finance, and performance in real time.
+        </p>
+        <a href="#">View Project</a>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>Portfolio Gallery</h2>
+      <div class="gallery">
+        <img src="Screenshot 2025-08-31 151843.png" alt="Project 1" />
+        <img src="Screenshot 2025-08-31 152501.png" alt="Project 2" />
+        <img src="Screenshot 2025-08-31 152314.png" alt="Project 3" />
+        <img src="Screenshot 2025-08-31 152405.png" alt="Project 4" />
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="contact">
+        <a href="mailto:nofiujibreel@gmail.com">📧 Email Me</a>
+        <a href="tel:08114601352">📞 Call Me</a>
+        <a href="https://instagram.com/Stammyjr" target="_blank"
+          >📷 Instagram</a
+        >
+        <a href="https://wa.me/2348114601352" target="_blank">💬 WhatsApp</a>
+      </p>
+    </section>
+
+    <!-- Scroll Spy Script -->
+    <script>
+      const sections = document.querySelectorAll("section");
+      const navLinks = document.querySelectorAll("nav a");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 70;
+          const sectionHeight = section.clientHeight;
+          if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
